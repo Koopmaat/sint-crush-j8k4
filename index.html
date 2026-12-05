@@ -2058,6 +2058,416 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   Nieuwe functies: Challenge-kaart, Vrij spelen & High score,
+   5x Jorinde bord-explosie, en PostNL-bus schoorsteenbotsing
+   ========================================================================== */
+
+.intro-record-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(244, 196, 48, 0.16);
+  border: 1px solid rgba(244, 196, 48, 0.45);
+  color: var(--goud-licht);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.intro-acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.intro-acties .knop {
+  flex: 1 1 150px;
+}
+
+/* Challenge-kaart voor elk level */
+.level-start-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(244, 196, 48, 0.2);
+  border: 1px solid rgba(244, 196, 48, 0.5);
+  color: var(--goud-licht);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.level-start-kaart {
+  background: linear-gradient(180deg, var(--perkament-licht) 0%, var(--perkament-donker) 100%);
+  color: var(--tekst-donker);
+  border-radius: 14px;
+  border: 2px solid var(--goud-donker);
+  padding: 14px 16px;
+  margin: 10px 0 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 16px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.level-start-opdracht-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rood-donker);
+  margin-bottom: 6px;
+}
+
+.level-start-doel-tekst {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: var(--tekst-donker);
+}
+
+.level-start-visueel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.level-start-doel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(126, 20, 29, 0.1);
+  border: 1px solid rgba(126, 20, 29, 0.22);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--tekst-donker);
+}
+
+.level-start-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.level-start-zetten-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rood-donker);
+  color: var(--creme);
+}
+
+.level-start-verrassing {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 196, 48, 0.28);
+  border: 1px dashed var(--goud-donker);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tekst-donker);
+}
+
+/* Vrij spelen klaar modal */
+.vrij-score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.vrij-score-blok {
+  background: rgba(255, 247, 230, 0.1);
+  border: 1px solid rgba(244, 196, 48, 0.35);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.vrij-score-blok.record-blok {
+  background: rgba(244, 196, 48, 0.16);
+  border-color: var(--goud);
+}
+
+.vrij-score-label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--goud-licht);
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+
+.vrij-score-getal {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--creme);
+}
+
+.nieuw-record-badge {
+  display: inline-block;
+  margin: 2px auto 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe27a, #f4c430);
+  color: var(--tekst-donker);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(244, 196, 48, 0.45);
+  animation: recordPuls 1.2s ease-in-out infinite;
+}
+
+@keyframes recordPuls {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* 5x Jorinde hele-bord explosie */
+.bord-kader.bord-schud {
+  animation: bordSchud 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes bordSchud {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-8px, -5px, 0) rotate(-1deg); }
+  25% { transform: translate3d(8px, 6px, 0) rotate(1deg); }
+  38% { transform: translate3d(-7px, 4px, 0) rotate(-0.8deg); }
+  52% { transform: translate3d(7px, -5px, 0) rotate(0.8deg); }
+  68% { transform: translate3d(-4px, 3px, 0); }
+  84% { transform: translate3d(4px, -2px, 0); }
+}
+
+.jorinde-explosie-flits {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 30;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 226, 122, 0.92) 38%, rgba(255, 102, 0, 0.72) 72%, rgba(198, 40, 40, 0) 100%);
+  animation: jorindeExplosieAnim 0.75s ease-out forwards;
+}
+
+@keyframes jorindeExplosieAnim {
+  0% { opacity: 0; transform: scale(0.25); }
+  25% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* PostNL-bus schoorsteenbotsing (eindscène na level 5) */
+.einde-postnl-stap {
+  text-align: center;
+}
+
+.postnl-scene-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px auto 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--goud);
+  background: linear-gradient(180deg, #10142f 0%, #241538 56%, #451624 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.postnl-scene-wrap.crash-schud {
+  animation: bordSchud 0.48s ease-out;
+}
+
+.postnl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.postnl-bus-groep {
+  transform: translateX(-85px);
+}
+
+.postnl-scene-wrap.anim-actief .postnl-bus-groep {
+  animation: postnlRijEnBots 3.2s cubic-bezier(0.22, 0.75, 0.35, 1) forwards;
+}
+
+@keyframes postnlRijEnBots {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  14%  { transform: translate(55px, -2px) rotate(-0.8deg); }
+  28%  { transform: translate(110px, 0px) rotate(0.6deg); }
+  45%  { transform: translate(172px, -2px) rotate(-0.8deg); }
+  62%  { transform: translate(234px, 0px) rotate(0.6deg); }
+  78%  { transform: translate(294px, -1px) rotate(0deg); }
+  83%  { transform: translate(306px, -2px) rotate(3deg); }
+  88%  { transform: translate(292px, -5px) rotate(-8deg); }
+  94%  { transform: translate(296px, 0px) rotate(-4deg); }
+  100% { transform: translate(294px, 0px) rotate(-5deg); }
+}
+
+.postnl-boem {
+  opacity: 0;
+  transform-origin: 292px 104px;
+  transform: scale(0.2);
+}
+
+.postnl-scene-wrap.anim-actief .postnl-boem {
+  animation: postnlBoemPop 0.65s ease-out 2.55s forwards;
+}
+
+@keyframes postnlBoemPop {
+  0%   { opacity: 0; transform: scale(0.2) rotate(-12deg); }
+  45%  { opacity: 1; transform: scale(1.18) rotate(5deg); }
+  75%  { opacity: 1; transform: scale(0.96) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.postnl-vlieg-pakje {
+  opacity: 0;
+}
+
+.postnl-scene-wrap.anim-actief .postnl-pakje-1 {
+  animation: pakjeVlieg1 0.9s ease-out 2.58s forwards;
+}
+
+.postnl-scene-wrap.anim-actief .postnl-pakje-2 {
+  animation: pakjeVlieg2 0.95s ease-out 2.62s forwards;
+}
+
+.postnl-scene-wrap.anim-actief .postnl-pakje-3 {
+  animation: pakjeVlieg3 0.85s ease-out 2.66s forwards;
+}
+
+@keyframes pakjeVlieg1 {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15%  { opacity: 1; }
+  60%  { opacity: 1; transform: translate(-42px, -48px) rotate(-140deg); }
+  100% { opacity: 1; transform: translate(-76px, 10px) rotate(-245deg); }
+}
+
+@keyframes pakjeVlieg2 {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15%  { opacity: 1; }
+  55%  { opacity: 1; transform: translate(-18px, -62px) rotate(120deg); }
+  100% { opacity: 1; transform: translate(-34px, -6px) rotate(210deg); }
+}
+
+@keyframes pakjeVlieg3 {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  15%  { opacity: 1; }
+  60%  { opacity: 1; transform: translate(16px, -50px) rotate(95deg); }
+  100% { opacity: 1; transform: translate(24px, -22px) rotate(175deg); }
+}
+
+.postnl-sterretjes {
+  opacity: 0;
+}
+
+.postnl-scene-wrap.anim-actief .postnl-sterretjes {
+  animation: sterretjesVerschijn 0.4s ease-out 2.75s forwards;
+}
+
+@keyframes sterretjesVerschijn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.postnl-dag-bord {
+  transition: opacity 0.25s ease;
+}
+
+.postnl-dag-bord.gepasseerd rect {
+  fill: #ff6600;
+  stroke: #ffe27a;
+}
+
+.postnl-dag-bord.gepasseerd text {
+  fill: #ffffff;
+}
+
+.postnl-track-kaart {
+  background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+  color: var(--tekst-donker);
+  border-radius: 12px;
+  border: 2px solid #ff6600;
+  overflow: hidden;
+  text-align: left;
+  margin: 0 auto 14px;
+  max-width: 420px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.postnl-track-kaart.wachtend {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.postnl-track-kop {
+  background: #ff6600;
+  color: #ffffff;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.postnl-track-inhoud {
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.postnl-track-inhoud p {
+  margin: 0;
+}
+
+.postnl-track-status {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(198, 40, 40, 0.14);
+  color: #9e1616;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postnl-scene-wrap.anim-actief .postnl-bus-groep {
+    animation: none !important;
+    transform: translate(294px, 0px) rotate(-5deg);
+  }
+  .postnl-scene-wrap.anim-actief .postnl-boem,
+  .postnl-scene-wrap.anim-actief .postnl-sterretjes {
+    animation: none !important;
+    opacity: 1;
+    transform: scale(1);
+  }
+  .postnl-scene-wrap.anim-actief .postnl-vlieg-pakje {
+    animation: none !important;
+    opacity: 1;
+  }
+  .bord-kader.bord-schud,
+  .postnl-scene-wrap.crash-schud,
+  .nieuw-record-badge {
+    animation: none !important;
+  }
+}
+
 </style>
 
   <!-- Herbruikbare inline SVG-figuren: Sinterklaas & Roetveegpiet -->
@@ -2248,7 +2658,7 @@ html, body {
 
     <section class="hud" aria-label="Spelstatus">
       <div class="hud-kaart hud-level">
-        <span class="hud-label">Level</span>
+        <span id="hud-level-label" class="hud-label">Level</span>
         <strong id="hud-level-waarde" class="hud-waarde">1 / 5</strong>
       </div>
       <div class="hud-kaart hud-zetten">
@@ -2261,7 +2671,7 @@ html, body {
       </div>
       <div class="hud-kaart hud-doel">
         <div class="hud-doel-kop">
-          <span class="hud-label">Opdracht van Sint</span>
+          <span id="hud-doel-label" class="hud-label">Opdracht van Sint</span>
           <span id="hud-doel-omschrijving" class="hud-doel-omschrijving"></span>
         </div>
         <div id="hud-doel-inhoud" class="hud-doel-inhoud"></div>
@@ -2282,6 +2692,9 @@ html, body {
       <div class="knoppen-balk">
         <button id="knop-gedicht" type="button" class="knop knop-goud knop-compact">
           📜 Gedicht <span id="gedicht-teller" class="badge">0/5</span>
+        </button>
+        <button id="knop-modus" type="button" class="knop knop-secundair knop-compact" aria-label="Wissel tussen 5 rondes en vrij spelen">
+          🏆 Vrij spelen
         </button>
         <button id="knop-geluid" type="button" class="knop knop-secundair knop-compact knop-icoon" aria-label="Geluidseffecten aan of uit" aria-pressed="true" title="Geluidseffecten aan/uit">
           🔊
@@ -2333,9 +2746,74 @@ html, body {
         <button type="button" class="knop knop-secundair knop-mini stem-opnieuw-knop">↻ Opnieuw</button>
       </div>
 
-      <div class="modal-acties">
+      <div id="intro-record-pill" class="intro-record-pill verborgen"></div>
+
+      <div class="modal-acties intro-acties">
         <button id="knop-intro-start" type="button" class="knop knop-goud knop-groot">
-          Start het spel 🎁
+          Start spel 🎁
+        </button>
+        <button id="knop-intro-vrij" type="button" class="knop knop-secundair knop-groot">
+          Vrij spelen 🏆
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Challenge-scherm vóór elk level -->
+  <div id="modal-level-start" class="modal-overlay verborgen" role="dialog" aria-modal="true" aria-labelledby="level-start-titel">
+    <div class="modal-inhoud modal-compact">
+      <div class="feest-figuren" aria-hidden="true">
+        <svg class="feest-figuur feest-sint" viewBox="0 0 80 96"><use href="#figuur-sint"/></svg>
+        <div class="feest-kop-tekst">
+          <div id="level-start-badge" class="level-start-badge">Level 1 van 5</div>
+          <h2 id="level-start-titel">Opwarmen met pepernoten</h2>
+        </div>
+        <svg class="feest-figuur feest-piet" viewBox="0 0 80 96"><use href="#figuur-piet"/></svg>
+      </div>
+
+      <div class="level-start-kaart">
+        <div class="level-start-opdracht-label">Opdracht van Sint</div>
+        <p id="level-start-doel-tekst" class="level-start-doel-tekst"></p>
+        <div id="level-start-visueel" class="level-start-visueel"></div>
+        <div class="level-start-meta">
+          <span id="level-start-zetten" class="level-start-zetten-pill">🎯 18 zetten</span>
+        </div>
+        <div id="level-start-verrassing" class="level-start-verrassing verborgen"></div>
+      </div>
+
+      <div class="modal-acties">
+        <button id="knop-level-start-go" type="button" class="knop knop-goud knop-groot">
+          Start level 1 🎁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Vrij spelen klaar + High score -->
+  <div id="modal-vrij-klaar" class="modal-overlay verborgen" role="dialog" aria-modal="true" aria-labelledby="vrij-klaar-titel">
+    <div class="modal-inhoud modal-compact">
+      <div class="feest-kop">
+        <span class="feest-icoon" aria-hidden="true">🏆</span>
+        <h2 id="vrij-klaar-titel">Vrij spelen klaar!</h2>
+      </div>
+      <div id="vrij-nieuw-record" class="nieuw-record-badge verborgen">🏆 NIEUW RECORD!</div>
+      <p id="vrij-klaar-subtitel" class="modal-tekst">Alle 25 zetten gespeeld!</p>
+      <div class="vrij-score-grid">
+        <div class="vrij-score-blok">
+          <span class="vrij-score-label">Jouw score</span>
+          <strong id="vrij-eind-score" class="vrij-score-getal">0</strong>
+        </div>
+        <div class="vrij-score-blok record-blok">
+          <span class="vrij-score-label">High score</span>
+          <strong id="vrij-eind-record" class="vrij-score-getal">0</strong>
+        </div>
+      </div>
+      <div class="modal-acties modal-acties-kolom">
+        <button id="knop-vrij-opnieuw" type="button" class="knop knop-goud knop-groot">
+          🔄 Nog een potje (25 zetten)
+        </button>
+        <button id="knop-vrij-naar-verhaal" type="button" class="knop knop-secundair">
+          🎁 Naar de 5 rondes
         </button>
       </div>
     </div>
@@ -2447,6 +2925,157 @@ html, body {
         <span class="stem-status">🔊 Sint spreekt…</span>
         <button type="button" class="knop knop-secundair knop-mini stem-opnieuw-knop">↻ Opnieuw</button>
       </div>
+      <!-- Stap 0: PostNL-bus animatie (rijdt over de daken/dagen 1 t/m 5 dec en botst tegen schoorsteen) -->
+      <div id="einde-postnl-stap" class="einde-postnl-stap verborgen">
+        <h2 id="einde-postnl-titel">Alle 5 rondes gehaald! 🚚</h2>
+        <p class="modal-tekst">Even kijken waar jouw pakketje blijft...</p>
+
+        <div id="postnl-scene-wrap" class="postnl-scene-wrap">
+          <svg class="postnl-svg" viewBox="0 0 360 190" role="img" aria-label="PostNL bus rijdt van 1 dec tot 5 dec over de daken en botst tegen een schoorsteen">
+            <!-- Sterrenhemel & maan -->
+            <circle cx="38" cy="26" r="1.4" fill="#fff4cc" opacity="0.8"/>
+            <circle cx="96" cy="18" r="1.8" fill="#fff4cc" opacity="0.85"/>
+            <circle cx="154" cy="30" r="1.3" fill="#fff4cc" opacity="0.7"/>
+            <circle cx="212" cy="20" r="1.7" fill="#fff4cc" opacity="0.85"/>
+            <circle cx="268" cy="34" r="1.4" fill="#fff4cc" opacity="0.75"/>
+            <circle cx="322" cy="28" r="15" fill="#ffe8a3" opacity="0.85"/>
+            <circle cx="318" cy="24" r="3" fill="#f3cf6d" opacity="0.45"/>
+
+            <!-- Dakenrij op achtergrond -->
+            <path d="M0 190 L0 152 L28 134 L56 152 L88 138 L120 152 L152 132 L186 152 L218 136 L252 152 L284 134 L322 146 L360 132 L360 190 Z" fill="#180a1c"/>
+            <!-- Dakrand / rijbaan -->
+            <rect x="0" y="142" width="360" height="8" fill="#2c1222"/>
+            <line x1="0" y1="146" x2="294" y2="146" stroke="#f4c430" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+
+            <!-- Datum-bordjes 1 dec t/m 5 dec -->
+            <g class="postnl-dag-bord" data-dag="1">
+              <line x1="36" y1="142" x2="36" y2="160" stroke="#c89a4c" stroke-width="2"/>
+              <rect x="14" y="158" width="44" height="19" rx="5" fill="#30152a" stroke="#c89a4c" stroke-width="1.3"/>
+              <text x="36" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#ffe27a">1 dec</text>
+            </g>
+            <g class="postnl-dag-bord" data-dag="2">
+              <line x1="94" y1="142" x2="94" y2="160" stroke="#c89a4c" stroke-width="2"/>
+              <rect x="72" y="158" width="44" height="19" rx="5" fill="#30152a" stroke="#c89a4c" stroke-width="1.3"/>
+              <text x="94" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#ffe27a">2 dec</text>
+            </g>
+            <g class="postnl-dag-bord" data-dag="3">
+              <line x1="152" y1="142" x2="152" y2="160" stroke="#c89a4c" stroke-width="2"/>
+              <rect x="130" y="158" width="44" height="19" rx="5" fill="#30152a" stroke="#c89a4c" stroke-width="1.3"/>
+              <text x="152" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#ffe27a">3 dec</text>
+            </g>
+            <g class="postnl-dag-bord" data-dag="4">
+              <line x1="210" y1="142" x2="210" y2="160" stroke="#c89a4c" stroke-width="2"/>
+              <rect x="188" y="158" width="44" height="19" rx="5" fill="#30152a" stroke="#c89a4c" stroke-width="1.3"/>
+              <text x="210" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#ffe27a">4 dec</text>
+            </g>
+            <g class="postnl-dag-bord" data-dag="5">
+              <line x1="268" y1="142" x2="268" y2="160" stroke="#c89a4c" stroke-width="2"/>
+              <rect x="246" y="158" width="44" height="19" rx="5" fill="#30152a" stroke="#c89a4c" stroke-width="1.3"/>
+              <text x="268" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#ffe27a">5 dec</text>
+            </g>
+
+            <!-- Bakstenen schoorsteen rechts -->
+            <g class="postnl-schoorsteen">
+              <!-- Rookpluim -->
+              <circle cx="322" cy="70" r="7" fill="#e5dcd3" opacity="0.35"/>
+              <circle cx="330" cy="57" r="9" fill="#e5dcd3" opacity="0.28"/>
+              <circle cx="340" cy="43" r="11" fill="#e5dcd3" opacity="0.2"/>
+              <!-- Schoorsteenlijf -->
+              <rect x="300" y="88" width="44" height="62" rx="2" fill="#8b3526" stroke="#4d1810" stroke-width="2"/>
+              <!-- Baksteen-lijntjes -->
+              <line x1="300" y1="100" x2="344" y2="100" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="300" y1="112" x2="344" y2="112" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="300" y1="124" x2="344" y2="124" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="300" y1="136" x2="344" y2="136" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="315" y1="88" x2="315" y2="100" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="330" y1="100" x2="330" y2="112" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="315" y1="112" x2="315" y2="124" stroke="#5c2016" stroke-width="1.4"/>
+              <line x1="330" y1="124" x2="330" y2="136" stroke="#5c2016" stroke-width="1.4"/>
+              <!-- Schoorsteenrand -->
+              <rect x="295" y="81" width="54" height="9" rx="2" fill="#6b251a" stroke="#4d1810" stroke-width="1.8"/>
+            </g>
+
+            <!-- Oranje PostNL-busje (start links buiten beeld) -->
+            <g class="postnl-bus-groep">
+              <g transform="translate(-82, 92)">
+                <!-- Uitlaatpufje -->
+                <circle cx="-6" cy="40" r="4" fill="#d6ccc2" opacity="0.55"/>
+                <circle cx="-13" cy="36" r="5.5" fill="#d6ccc2" opacity="0.35"/>
+                <!-- Koplamplicht -->
+                <polygon points="82,30 108,22 108,42 82,38" fill="#ffe27a" opacity="0.28"/>
+                <!-- Laadbak -->
+                <rect x="0" y="6" width="56" height="36" rx="5" fill="#ff6600" stroke="#b84200" stroke-width="1.8"/>
+                <!-- Witte zijstreep + PostNL badge -->
+                <rect x="3" y="13" width="50" height="17" rx="3" fill="#ffffff"/>
+                <text x="28" y="25" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ff6600" font-family="sans-serif">PostNL</text>
+                <!-- Cabine -->
+                <path d="M54 12 L72 12 C76 12 79 16 81 24 L83 32 L83 42 L54 42 Z" fill="#ff6600" stroke="#b84200" stroke-width="1.8"/>
+                <!-- Voorruit + chauffeur -->
+                <path d="M58 16 L70 16 C73 16 75 19 76 25 L58 25 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+                <circle cx="64" cy="22" r="3" fill="#f2c9a5"/>
+                <!-- Bumper & koplamp -->
+                <rect x="79" y="29" width="5" height="6" rx="1.5" fill="#ffe27a"/>
+                <rect x="-2" y="39" width="87" height="5" rx="2" fill="#334155"/>
+                <!-- Wielen -->
+                <circle cx="17" cy="45" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="17" cy="45" r="3.5" fill="#cbd5e1"/>
+                <circle cx="67" cy="45" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="67" cy="45" r="3.5" fill="#cbd5e1"/>
+              </g>
+            </g>
+
+            <!-- Rondvliegende pakjes bij de botsing -->
+            <g class="postnl-vlieg-pakje postnl-pakje-1" transform="translate(262, 102)">
+              <rect x="-8" y="-8" width="16" height="14" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>
+              <line x1="0" y1="-8" x2="0" y2="6" stroke="#fef3c7" stroke-width="2"/>
+              <line x1="-8" y1="-1" x2="8" y2="-1" stroke="#fef3c7" stroke-width="2"/>
+            </g>
+            <g class="postnl-vlieg-pakje postnl-pakje-2" transform="translate(274, 98)">
+              <rect x="-7" y="-7" width="14" height="13" rx="2" fill="#e53935" stroke="#7f1d1d" stroke-width="1.3"/>
+              <line x1="0" y1="-7" x2="0" y2="6" stroke="#ffe27a" stroke-width="2"/>
+              <line x1="-7" y1="-1" x2="7" y2="-1" stroke="#ffe27a" stroke-width="2"/>
+            </g>
+            <g class="postnl-vlieg-pakje postnl-pakje-3" transform="translate(284, 100)">
+              <rect x="-6" y="-6" width="12" height="11" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3"/>
+              <line x1="0" y1="-6" x2="0" y2="5" stroke="#ffffff" stroke-width="1.8"/>
+            </g>
+
+            <!-- Cartoon BOEM! starburst bij de schoorsteen -->
+            <g class="postnl-boem">
+              <polygon points="292,72 299,87 316,80 307,95 324,102 307,110 315,126 298,118 292,134 285,118 269,125 277,110 260,102 277,95 268,80 285,87" fill="#ffe27a" stroke="#ff6600" stroke-width="2.5"/>
+              <text x="292" y="107" text-anchor="middle" font-size="13" font-weight="900" fill="#b71c1c" font-family="sans-serif">BOEM!</text>
+            </g>
+
+            <!-- Duizelige sterretjes boven de bus -->
+            <g class="postnl-sterretjes" fill="#ffe27a">
+              <text x="242" y="88" font-size="12">✦</text>
+              <text x="260" y="79" font-size="10">★</text>
+              <text x="226" y="96" font-size="10">★</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="postnl-track-kaart" class="postnl-track-kaart wachtend">
+          <div class="postnl-track-kop">
+            <span>📦 PostNL Track &amp; Trace</span>
+            <span>Verwacht: 1 dec</span>
+          </div>
+          <div class="postnl-track-inhoud">
+            <div class="postnl-track-status">Status: Vast op een schoorsteen</div>
+            <p id="postnl-track-tekst">Oeps! Jouw pakketje zou eigenlijk 1 december al binnenkomen, maar de PostNL-bus is onderweg recht tegen een schoorsteen gebotst (en we zijn nu toch niet meer thuis). Geen zorgen: het echte pakketje is nog onderweg!</p>
+          </div>
+        </div>
+
+        <div class="modal-acties">
+          <button id="knop-postnl-verder" type="button" class="knop knop-goud knop-groot">
+            Verder naar het cadeau 🎁
+          </button>
+          <button id="knop-postnl-opnieuw" type="button" class="knop knop-secundair">
+            ↻ Nog een keer zien
+          </button>
+        </div>
+      </div>
+
       <!-- Stap 1: Groot pakje om uit te pakken -->
       <div id="einde-pakje-stap" class="einde-pakje-stap">
         <h2 id="einde-pakje-titel">Een pakje van Sinterklaas!</h2>
@@ -2490,7 +3119,13 @@ html, body {
           <div class="perkament-rol perkament-rol-onder"></div>
         </div>
         <div class="modal-acties">
-          <button id="knop-einde-sluit" type="button" class="knop knop-goud">
+          <button id="knop-einde-vrij" type="button" class="knop knop-goud">
+            🏆 Vrij spelen
+          </button>
+          <button id="knop-einde-postnl" type="button" class="knop knop-secundair">
+            🚚 PostNL-filmpje
+          </button>
+          <button id="knop-einde-sluit" type="button" class="knop knop-secundair">
             Terug naar het bord
           </button>
           <button id="knop-einde-opnieuw" type="button" class="knop knop-secundair">
@@ -2515,6 +3150,8 @@ html, body {
         <li><strong>Kruis of hoek (L/T/+):</strong> maakt een <strong>Pakjesbom 🎁</strong> die een blok van <strong>3×3</strong> laat ontploffen.</li>
         <li><strong>Vierkant (2×2):</strong> maakt een <strong>Pepernoot 🟤</strong> die zijn buren opruimt en naar een doelsteen vliegt.</li>
         <li><strong>5 op een rij:</strong> maakt een <strong>Sint-bom (Zak van Sinterklaas)</strong>! Wissel deze met een gezicht om álle stenen van dat soort weg te spelen.</li>
+        <li><strong>5× Jorinde op een rij 💥:</strong> laat meteen het <strong>HELE BORD ontploffen</strong> met dikke bonuspunten!</li>
+        <li><strong>Vrij spelen 🏆:</strong> speel losse potjes van 25 zetten en jaag op je eigen high score.</li>
         <li><strong>Elk gehaald level</strong> onthult een nieuw stukje van het Sinterklaasgedicht!</li>
       </ul>
       <div class="modal-acties">
@@ -2547,8 +3184,15 @@ const INSTELLINGEN = {
     titel: 'Lieve Jorinde,',
     tekst:
       'Welkom bij Sintercrush, begin maar met een rush en klaar deze klus!',
-    knop: 'Start het spel 🎁'
+    knop: 'Start spel 🎁'
   },
+
+  // Aantal zetten per potje in "Vrij spelen"
+  vrijSpelenZetten: 25,
+
+  // Tekst onder de PostNL-bus schoorsteenbotsing na level 5
+  postnlTekst:
+    'Oeps! Jouw pakketje zou eigenlijk 1 december al binnenkomen, maar de PostNL-bus is onderweg recht tegen een schoorsteen gebotst (en we zijn nu toch niet meer thuis). Geen zorgen: het echte pakketje is nog onderweg!',
 
   // Optionele eigen stemopnames van Sint/Piet (m4a of mp3 in de map geluid/).
   // Leeg ('') = nog geen opname. Zet de bestandsnaam erin zodra het bestand in geluid/ staat.
@@ -2764,8 +3408,10 @@ const INSTELLINGEN = {
   'use strict';
 
   const OPSLAG_SLEUTEL = 'sinterklaas_crush_voortgang_v1';
+  const HIGHSCORE_OPSLAG_SLEUTEL = 'sinterklaas_crush_highscore_v1';
   const GELUID_OPSLAG_SLEUTEL = 'sinterklaas_crush_geluid_v1';
   const MUZIEK_OPSLAG_SLEUTEL = 'sinterklaas_crush_muziek_v1';
+  const VRIJ_ZETTEN = Math.max(5, Number(INSTELLINGEN.vrijSpelenZetten) || 25);
 
   // Traditionele Sinterklaasliedjes (publiek domein) als nootlijsten: [noot, duur in tellen]
   // 'R' = rust. Pas noten of tempo gerust aan!
@@ -2885,21 +3531,25 @@ const INSTELLINGEN = {
   // DOM-elementen
   const elTitel = document.getElementById('spel-titel');
   const elLevelSubtitel = document.getElementById('level-subtitel');
+  const elHudLevelLabel = document.getElementById('hud-level-label');
   const elHudLevel = document.getElementById('hud-level-waarde');
   const elHudZetten = document.getElementById('hud-zetten-waarde');
   const elHudZettenKaart = document.querySelector('.hud-zetten');
   const elHudScore = document.getElementById('hud-score-waarde');
+  const elHudDoelLabel = document.getElementById('hud-doel-label');
   const elHudDoelOmschrijving = document.getElementById('hud-doel-omschrijving');
   const elHudDoel = document.getElementById('hud-doel-inhoud');
   const elGedichtTeller = document.getElementById('gedicht-teller');
   const elMelding = document.getElementById('melding-banner');
 
+  const elBordKader = document.getElementById('bord-kader');
   const elBordContainer = document.getElementById('bord-container');
   const elBordAchtergrond = document.getElementById('bord-achtergrond');
   const elBordStenen = document.getElementById('bord-stenen');
   const elBordEffecten = document.getElementById('bord-effecten');
   const elConfettiLaag = document.getElementById('confetti-laag');
 
+  const knopModus = document.getElementById('knop-modus');
   const knopGeluid = document.getElementById('knop-geluid');
   const knopMuziek = document.getElementById('knop-muziek');
   const knopIntro = document.getElementById('knop-intro');
@@ -2909,7 +3559,26 @@ const INSTELLINGEN = {
   const modalIntro = document.getElementById('modal-intro');
   const elIntroTitel = document.getElementById('intro-titel');
   const elIntroTekst = document.getElementById('intro-tekst');
+  const elIntroRecordPill = document.getElementById('intro-record-pill');
   const knopIntroStart = document.getElementById('knop-intro-start');
+  const knopIntroVrij = document.getElementById('knop-intro-vrij');
+
+  const modalLevelStart = document.getElementById('modal-level-start');
+  const elLevelStartBadge = document.getElementById('level-start-badge');
+  const elLevelStartTitel = document.getElementById('level-start-titel');
+  const elLevelStartDoelTekst = document.getElementById('level-start-doel-tekst');
+  const elLevelStartVisueel = document.getElementById('level-start-visueel');
+  const elLevelStartZetten = document.getElementById('level-start-zetten');
+  const elLevelStartVerrassing = document.getElementById('level-start-verrassing');
+  const knopLevelStartGo = document.getElementById('knop-level-start-go');
+
+  const modalVrijKlaar = document.getElementById('modal-vrij-klaar');
+  const elVrijNieuwRecord = document.getElementById('vrij-nieuw-record');
+  const elVrijKlaarSubtitel = document.getElementById('vrij-klaar-subtitel');
+  const elVrijEindScore = document.getElementById('vrij-eind-score');
+  const elVrijEindRecord = document.getElementById('vrij-eind-record');
+  const knopVrijOpnieuw = document.getElementById('knop-vrij-opnieuw');
+  const knopVrijNaarVerhaal = document.getElementById('knop-vrij-naar-verhaal');
 
   const modalGewonnen = document.getElementById('modal-gewonnen');
   const elGewonnenTitel = document.getElementById('gewonnen-titel');
@@ -2936,6 +3605,12 @@ const INSTELLINGEN = {
   const knopSluitGedicht = document.getElementById('knop-sluit-gedicht');
 
   const modalEinde = document.getElementById('modal-einde');
+  const elEindePostnlStap = document.getElementById('einde-postnl-stap');
+  const elPostnlSceneWrap = document.getElementById('postnl-scene-wrap');
+  const elPostnlTrackKaart = document.getElementById('postnl-track-kaart');
+  const elPostnlTrackTekst = document.getElementById('postnl-track-tekst');
+  const knopPostnlVerder = document.getElementById('knop-postnl-verder');
+  const knopPostnlOpnieuw = document.getElementById('knop-postnl-opnieuw');
   const elEindePakjeStap = document.getElementById('einde-pakje-stap');
   const elEindePakjeSubtitel = document.getElementById('einde-pakje-subtitel');
   const knopPakjeOpenen = document.getElementById('knop-pakje-openen');
@@ -2948,6 +3623,8 @@ const INSTELLINGEN = {
   const elSlotboodschapKaart = document.getElementById('einde-slotboodschap-kaart');
   const elSlotboodschap = document.getElementById('einde-slotboodschap');
   const elEindeGedicht = document.getElementById('einde-gedicht');
+  const knopEindeVrij = document.getElementById('knop-einde-vrij');
+  const knopEindePostnl = document.getElementById('knop-einde-postnl');
   const knopEindeSluit = document.getElementById('knop-einde-sluit');
   const knopEindeOpnieuw = document.getElementById('knop-einde-opnieuw');
 
@@ -2959,7 +3636,13 @@ const INSTELLINGEN = {
   const knopReset = document.getElementById('knop-reset');
 
   // Spelstatus
+  let modus = 'verhaal'; // 'verhaal' (5 rondes) of 'vrij' (25 zetten high score)
+  let heeftSpelGestart = false;
   let voortgang = laadVoortgang();
+  let vrijHighScore = laadHighScore();
+  let startRecordVanPotje = 0;
+  let wachtendeVerrassingMelding = null;
+  let postnlTimers = [];
   let huidigLevelIndex = voortgang.huidigLevel;
   let laatstGespeeldLevelIndex = -1;
   let verliesTeller = 0;
@@ -3039,6 +3722,8 @@ const INSTELLINGEN = {
   function isModalOpen() {
     return (
       (modalIntro && !modalIntro.classList.contains('verborgen')) ||
+      (modalLevelStart && !modalLevelStart.classList.contains('verborgen')) ||
+      (modalVrijKlaar && !modalVrijKlaar.classList.contains('verborgen')) ||
       !modalGewonnen.classList.contains('verborgen') ||
       !modalVerloren.classList.contains('verborgen') ||
       !modalGedicht.classList.contains('verborgen') ||
@@ -3228,6 +3913,24 @@ const INSTELLINGEN = {
   function speelJorindeGlinster() {
     speelToon(880, 920, 0.12, 'triangle', 0.1, 0.02);
     speelToon(1174, 1220, 0.16, 'sine', 0.11, 0.09);
+  }
+
+  function speelJorindeBordExplosie() {
+    speelToon(130, 26, 0.48, 'sine', 0.28, 0);
+    speelToon(85, 22, 0.42, 'triangle', 0.22, 0.02);
+    speelToon(210, 42, 0.35, 'sawtooth', 0.12, 0.08);
+    speelToon(523.25, 1046.5, 0.25, 'triangle', 0.14, 0.12);
+    speelToon(659.25, 1318.5, 0.28, 'sine', 0.13, 0.18);
+    speelToon(783.99, 1567.98, 0.32, 'sine', 0.13, 0.24);
+  }
+
+  function speelBusBotsing() {
+    // Piepende rem + komische boem + rammelende pakjes
+    speelToon(680, 320, 0.14, 'sawtooth', 0.08, 0);
+    speelToon(140, 30, 0.36, 'sine', 0.25, 0.1);
+    speelToon(95, 28, 0.3, 'triangle', 0.18, 0.11);
+    speelToon(420, 180, 0.12, 'square', 0.07, 0.22);
+    speelToon(310, 140, 0.14, 'triangle', 0.08, 0.3);
   }
 
   function speelPerkamentOpen() {
@@ -3690,6 +4393,24 @@ const INSTELLINGEN = {
     return 1;
   }
 
+  function laadHighScore() {
+    try {
+      const ruw = localStorage.getItem(HIGHSCORE_OPSLAG_SLEUTEL);
+      const getal = parseInt(ruw, 10);
+      return Number.isFinite(getal) && getal > 0 ? getal : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function bewaarHighScore(waarde) {
+    try {
+      localStorage.setItem(HIGHSCORE_OPSLAG_SLEUTEL, String(Math.max(0, Math.floor(waarde))));
+    } catch (e) {
+      // Negeer
+    }
+  }
+
   function laadVoortgang() {
     const standaard = {
       huidigLevel: 0,
@@ -4008,11 +4729,13 @@ const INSTELLINGEN = {
   // --------------------------------------------------------------------------
   function werkHudBij() {
     const totaalLevels = INSTELLINGEN.levels.length;
-    elLevelSubtitel.textContent = 'Level ' + (huidigLevelIndex + 1) + ' van ' + totaalLevels + ' — ' + levelConfig.naam;
-    elHudLevel.textContent = (huidigLevelIndex + 1) + ' / ' + totaalLevels;
+    elGedichtTeller.textContent = Math.min(voortgang.vrijgespeeld, gedichtDeelAantal()) + '/' + gedichtDeelAantal();
     elHudZetten.textContent = String(zettenOver);
     elHudScore.textContent = String(score);
-    elGedichtTeller.textContent = Math.min(voortgang.vrijgespeeld, gedichtDeelAantal()) + '/' + gedichtDeelAantal();
+
+    if (knopModus) {
+      knopModus.textContent = modus === 'vrij' ? '🎁 5 Rondes' : '🏆 Vrij spelen';
+    }
 
     if (zettenOver <= 5) {
       elHudZettenKaart.classList.add('bijna-op');
@@ -4021,6 +4744,53 @@ const INSTELLINGEN = {
     }
 
     elHudDoel.innerHTML = '';
+
+    if (modus === 'vrij') {
+      elLevelSubtitel.textContent = 'Vrij spelen · Scoor zo hoog mogelijk in ' + VRIJ_ZETTEN + ' zetten!';
+      if (elHudLevelLabel) elHudLevelLabel.textContent = 'Record';
+      elHudLevel.textContent = String(vrijHighScore);
+      if (elHudDoelLabel) elHudDoelLabel.textContent = 'High score-jacht';
+
+      const heeftRecordGebroken = score > startRecordVanPotje && score > 0;
+      if (elHudDoelOmschrijving) {
+        if (heeftRecordGebroken) {
+          elHudDoelOmschrijving.textContent = 'Nieuw record! Ga zo door!';
+        } else if (startRecordVanPotje > 0) {
+          elHudDoelOmschrijving.textContent = 'Verbreek het record van ' + startRecordVanPotje;
+        } else {
+          elHudDoelOmschrijving.textContent = 'Zet jouw eerste high score neer!';
+        }
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'doel-punten-wrap';
+
+      const balk = document.createElement('div');
+      balk.className = 'voortgang-balk';
+      const vulling = document.createElement('div');
+      vulling.className = 'voortgang-vulling';
+      const streef = startRecordVanPotje > 0 ? startRecordVanPotje : 2000;
+      const perc = heeftRecordGebroken ? 100 : Math.min(100, Math.round((score / streef) * 100));
+      vulling.style.width = perc + '%';
+      balk.appendChild(vulling);
+
+      const tekst = document.createElement('span');
+      tekst.className = 'doel-tekst';
+      tekst.textContent = heeftRecordGebroken
+        ? ('🏆 ' + score)
+        : (score + ' / ' + streef);
+
+      wrap.appendChild(balk);
+      wrap.appendChild(tekst);
+      elHudDoel.appendChild(wrap);
+      return;
+    }
+
+    elLevelSubtitel.textContent = 'Level ' + (huidigLevelIndex + 1) + ' van ' + totaalLevels + ' · ' + levelConfig.naam;
+    if (elHudLevelLabel) elHudLevelLabel.textContent = 'Level';
+    elHudLevel.textContent = (huidigLevelIndex + 1) + ' / ' + totaalLevels;
+    if (elHudDoelLabel) elHudDoelLabel.textContent = 'Opdracht van Sint';
+
     const doel = levelConfig.doel;
     if (elHudDoelOmschrijving) {
       elHudDoelOmschrijving.textContent = formatDoelTekst(doel);
@@ -4082,6 +4852,7 @@ const INSTELLINGEN = {
   }
 
   function isDoelBehaald() {
+    if (modus === 'vrij') return false;
     const doel = levelConfig.doel;
     if (doel.type === 'punten') {
       return score >= doel.aantal;
@@ -4129,10 +4900,168 @@ const INSTELLINGEN = {
   // --------------------------------------------------------------------------
   // Level laden en bord opbouwen (altijd zonder matches én mét geldige zet)
   // --------------------------------------------------------------------------
-  function startLevel(levelIndex) {
+  function openLevelStartModal() {
+    if (!modalLevelStart || !levelConfig) return;
+    wisHint();
+    bezig = true;
+
+    const totaalLevels = INSTELLINGEN.levels.length;
+    const nr = huidigLevelIndex + 1;
+    if (elLevelStartBadge) {
+      elLevelStartBadge.textContent = 'Level ' + nr + ' van ' + totaalLevels;
+    }
+    if (elLevelStartTitel) {
+      elLevelStartTitel.textContent = levelConfig.naam || ('Level ' + nr);
+    }
+    if (elLevelStartDoelTekst) {
+      elLevelStartDoelTekst.textContent = formatDoelTekst(levelConfig.doel);
+    }
+    if (elLevelStartVisueel) {
+      elLevelStartVisueel.innerHTML = '';
+      const doel = levelConfig.doel;
+      if (doel && doel.type === 'verzamel' && Array.isArray(doel.doelen)) {
+        doel.doelen.forEach((d) => {
+          const fotoNr = Number(d.foto) || 1;
+          const soortIndex = Math.max(0, Math.min(SOORT_STIJLEN.length - 1, fotoNr - 1));
+          const chip = document.createElement('div');
+          chip.className = 'level-start-doel-chip';
+          chip.appendChild(maakMiniIcoon(soortIndex));
+          const lbl = document.createElement('span');
+          const naam = haalBijnaam(fotoNr, d.label || '');
+          lbl.textContent = d.aantal + '× ' + naam;
+          chip.appendChild(lbl);
+          elLevelStartVisueel.appendChild(chip);
+        });
+      } else if (doel && doel.type === 'punten') {
+        const chip = document.createElement('div');
+        chip.className = 'level-start-doel-chip';
+        chip.textContent = '⭐ Doel: ' + doel.aantal + ' punten';
+        elLevelStartVisueel.appendChild(chip);
+      }
+    }
+    if (elLevelStartZetten) {
+      elLevelStartZetten.textContent = '🎯 ' + (levelConfig.zetten || 20) + ' zetten';
+    }
+    if (elLevelStartVerrassing) {
+      const vTekst = levelConfig.verrassing && levelConfig.verrassing.tekst;
+      if (vTekst) {
+        elLevelStartVerrassing.textContent = '✨ ' + vTekst;
+        elLevelStartVerrassing.classList.remove('verborgen');
+      } else {
+        elLevelStartVerrassing.classList.add('verborgen');
+      }
+    }
+    if (knopLevelStartGo) {
+      knopLevelStartGo.textContent = 'Start level ' + nr + ' 🎁';
+    }
+
+    modalLevelStart.classList.remove('verborgen');
+  }
+
+  function kiesVrijeSoorten() {
+    // Altijd Jorinde + 5 willekeurige andere gezichten (6 soorten op 8x8 speelt het lekkerst)
+    const overig = [];
+    for (let i = 0; i < SOORT_STIJLEN.length; i++) {
+      if (i !== JORINDE_SOORT_INDEX) overig.push(i);
+    }
+    for (let i = overig.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = overig[i];
+      overig[i] = overig[j];
+      overig[j] = tmp;
+    }
+    const mix = [JORINDE_SOORT_INDEX].concat(overig.slice(0, 5));
+    return mix;
+  }
+
+  function startVrijSpelen() {
+    modus = 'vrij';
+    rondeId++;
+    wisHint();
+    verbergAlleStemBalken();
+    if (modalIntro) modalIntro.classList.add('verborgen');
+    if (modalLevelStart) modalLevelStart.classList.add('verborgen');
+    if (modalVrijKlaar) modalVrijKlaar.classList.add('verborgen');
+    modalGewonnen.classList.add('verborgen');
+    modalVerloren.classList.add('verborgen');
+    modalGedicht.classList.add('verborgen');
+    modalEinde.classList.add('verborgen');
+    modalUitleg.classList.add('verborgen');
+
+    levelConfig = {
+      nummer: 0,
+      naam: 'Vrij spelen',
+      grootte: 8,
+      zetten: VRIJ_ZETTEN,
+      doel: { type: 'vrij', tekst: 'Scoor zo hoog mogelijk!' }
+    };
+    grootte = 8;
+    actieveSoorten = kiesVrijeSoorten();
+
+    score = 0;
+    zettenOver = VRIJ_ZETTEN;
+    startRecordVanPotje = vrijHighScore;
+    verzameld = new Array(SOORT_STIJLEN.length).fill(0);
+    geselecteerd = null;
+    bezig = false;
+    sleepStart = null;
+    verrassingGeactiveerd = false;
+    wachtendeVerrassingMelding = null;
+    vorigeDoelenKlaar = new Set();
+    verbergMelding();
+
+    elBordContainer.style.setProperty('--grootte', String(grootte));
+    bouwBordAchtergrond();
+    genereerStartBord();
+    werkHudBij();
+    toonMelding('Vrij spelen: scoor zo hoog mogelijk in ' + VRIJ_ZETTEN + ' zetten!', 2600);
+    planHint();
+  }
+
+  function handelVrijSpelenKlaarAf() {
+    bezig = true;
+    wisHint();
+
+    const isNieuwRecord = score > startRecordVanPotje && score > 0;
+    if (score > vrijHighScore) {
+      vrijHighScore = score;
+      bewaarHighScore(vrijHighScore);
+    }
+    werkHudBij();
+
+    if (elVrijEindScore) elVrijEindScore.textContent = String(score);
+    if (elVrijEindRecord) elVrijEindRecord.textContent = String(vrijHighScore);
+    if (elVrijNieuwRecord) {
+      if (isNieuwRecord) {
+        elVrijNieuwRecord.classList.remove('verborgen');
+      } else {
+        elVrijNieuwRecord.classList.add('verborgen');
+      }
+    }
+    if (elVrijKlaarSubtitel) {
+      elVrijKlaarSubtitel.textContent = isNieuwRecord
+        ? ('Fantastisch, ' + VOOR_WIE + '! Je hebt een nieuw record neergezet in ' + VRIJ_ZETTEN + ' zetten!')
+        : ('Alle ' + VRIJ_ZETTEN + ' zetten gespeeld, ' + VOOR_WIE + '! Probeer het nog een keer om je record te breken.');
+    }
+
+    if (isNieuwRecord) {
+      speelOverwinningsRiedel();
+      startFeestRegen(55);
+    } else {
+      speelPerkamentOpen();
+    }
+
+    if (modalVrijKlaar) {
+      modalVrijKlaar.classList.remove('verborgen');
+    }
+  }
+
+  function startLevel(levelIndex, opties) {
+    modus = 'verhaal';
     rondeId++;
     wisHint();
 
+    const toonChallenge = Boolean(opties && opties.toonChallenge);
     const nieuweIndex = Math.min(Math.max(0, levelIndex), INSTELLINGEN.levels.length - 1);
     if (nieuweIndex !== laatstGespeeldLevelIndex) {
       verliesTeller = 0;
@@ -4151,15 +5080,20 @@ const INSTELLINGEN = {
     bezig = false;
     sleepStart = null;
     verrassingGeactiveerd = false;
+    wachtendeVerrassingMelding = null;
     vorigeDoelenKlaar = new Set();
     verbergMelding();
 
     elBordContainer.style.setProperty('--grootte', String(grootte));
     bouwBordAchtergrond();
     genereerStartBord();
-    pasLevelVerrassingToe();
+    pasLevelVerrassingToe(toonChallenge);
     werkHudBij();
-    planHint();
+    if (toonChallenge) {
+      openLevelStartModal();
+    } else {
+      planHint();
+    }
   }
 
   function bouwBordAchtergrond() {
@@ -4263,7 +5197,7 @@ const INSTELLINGEN = {
     }
   }
 
-  function pasLevelVerrassingToe() {
+  function pasLevelVerrassingToe(stelMeldingUit) {
     const v = levelConfig && levelConfig.verrassing;
     if (!v || !v.type) return;
 
@@ -4276,14 +5210,20 @@ const INSTELLINGEN = {
       werkSteenUiterlijkBij(doelSteen);
       doelSteen.el.classList.add('bonus-pop');
       verrassingGeactiveerd = true;
-      if (v.tekst) toonMelding(v.tekst, 2600);
+      if (v.tekst) {
+        if (stelMeldingUit) wachtendeVerrassingMelding = v.tekst;
+        else toonMelding(v.tekst, 2600);
+      }
     } else if (v.type === 'bom' && doelSteen) {
       doelSteen.soort = -1;
       doelSteen.speciaal = 'bom';
       werkSteenUiterlijkBij(doelSteen);
       doelSteen.el.classList.add('bonus-pop');
       verrassingGeactiveerd = true;
-      if (v.tekst) toonMelding(v.tekst, 2600);
+      if (v.tekst) {
+        if (stelMeldingUit) wachtendeVerrassingMelding = v.tekst;
+        else toonMelding(v.tekst, 2600);
+      }
     }
   }
 
@@ -4619,15 +5559,22 @@ const INSTELLINGEN = {
     ], huidigeRonde);
     if (huidigeRonde !== rondeId) return;
 
-    // Einde van de zet: controleer winst, verlies of schudden
-    if (isDoelBehaald()) {
-      handelLevelGewonnenAf(false);
-      return;
-    }
+    // Einde van de zet: controleer winst, verlies, vrij spelen klaar of schudden
+    if (modus === 'vrij') {
+      if (zettenOver <= 0) {
+        handelVrijSpelenKlaarAf();
+        return;
+      }
+    } else {
+      if (isDoelBehaald()) {
+        handelLevelGewonnenAf(false);
+        return;
+      }
 
-    if (zettenOver <= 0) {
-      handelLevelVerlorenAf();
-      return;
+      if (zettenOver <= 0) {
+        handelLevelVerlorenAf();
+        return;
+      }
     }
 
     if (!heeftMogelijkeZetten()) {
@@ -4755,7 +5702,8 @@ const INSTELLINGEN = {
       groepen.push({
         soort: runs[i].soort,
         cellen: Array.from(uniekeMap.values()),
-        nieuweSpeciaal: nieuweSpeciaal
+        nieuweSpeciaal: nieuweSpeciaal,
+        isVijfOpEenRij: maxH >= 5 || maxV >= 5
       });
     }
 
@@ -4819,6 +5767,7 @@ const INSTELLINGEN = {
       const teBehouden = new Set();
       let extraBonus = 0;
       let heeftJorindeMatch = false;
+      let heeftJorindeBordExplosie = false;
       const directeEffecten = [];
       let gevondenGroepen = null;
 
@@ -5010,6 +5959,20 @@ const INSTELLINGEN = {
           if (groep.soort === JORINDE_SOORT_INDEX) {
             heeftJorindeMatch = true;
           }
+
+          // 5x Jorinde op een rij -> het HELE bord ontploft meteen!
+          if (groep.soort === JORINDE_SOORT_INDEX && groep.isVijfOpEenRij) {
+            heeftJorindeBordExplosie = true;
+            extraBonus += 500;
+            directeEffecten.push({ type: 'jorinde-explosie' });
+            for (let rr = 0; rr < grootte; rr++) {
+              for (let kk = 0; kk < grootte; kk++) {
+                if (bord[rr][kk]) teVerwijderen.add(sleutel(rr, kk));
+              }
+            }
+            return;
+          }
+
           groep.cellen.forEach((c) => teVerwijderen.add(sleutel(c.r, c.k)));
 
           if (groep.nieuweSpeciaal) {
@@ -5050,6 +6013,11 @@ const INSTELLINGEN = {
             }
           }
         });
+
+        if (heeftJorindeBordExplosie) {
+          teBehouden.clear();
+          nieuweSpecials.length = 0;
+        }
       }
 
       cascade++;
@@ -5087,6 +6055,10 @@ const INSTELLINGEN = {
 
       const stapPunten = Math.round((aantalVerwijderd * 35 + extraBonus) * vermenigvuldiger * jorindeFactor);
       score += stapPunten;
+      if (modus === 'vrij' && score > vrijHighScore) {
+        vrijHighScore = score;
+        bewaarHighScore(vrijHighScore);
+      }
       werkHudBij();
 
       // Geluidseffecten
@@ -5094,7 +6066,9 @@ const INSTELLINGEN = {
       const heeftPakjeEffect = alleEffecten.some((eff) => eff.type === 'pakje');
       const heeftStreepEffect = alleEffecten.some((eff) => eff.type === 'rij' || eff.type === 'kolom');
       const heeftPepernootEffect = alleEffecten.some((eff) => eff.type === 'pepernoot-vlucht');
-      if (heeftBomEffect) {
+      if (heeftJorindeBordExplosie) {
+        speelJorindeBordExplosie();
+      } else if (heeftBomEffect) {
         speelKnal();
       } else if (heeftPakjeEffect) {
         speelPakjeKnal();
@@ -5145,7 +6119,9 @@ const INSTELLINGEN = {
 
       const maaktePakje = nieuweSpecials.some((ns) => ns.speciaal === 'pakje');
       const maaktePepernoot = nieuweSpecials.some((ns) => ns.speciaal === 'pepernoot');
-      if (maaktePakje) {
+      if (heeftJorindeBordExplosie) {
+        toonComboTekst('💥 5× ' + VOOR_WIE.toUpperCase() + '! HELE BORD ONTPLOFT!');
+      } else if (maaktePakje) {
         toonComboTekst('Pakjesbom!');
       } else if (maaktePepernoot) {
         toonComboTekst('Pepernoot!');
@@ -5449,6 +6425,18 @@ const INSTELLINGEN = {
       } else if (eff.type === 'kolom') {
         el.className = 'straal straal-kolom';
         el.style.left = ((eff.k + 0.5) / grootte * 100) + '%';
+      } else if (eff.type === 'jorinde-explosie') {
+        el.className = 'jorinde-explosie-flits';
+        duur = 760;
+        if (elBordKader && !wilMinderBeweging()) {
+          elBordKader.classList.remove('bord-schud');
+          void elBordKader.offsetWidth;
+          elBordKader.classList.add('bord-schud');
+          setTimeout(() => {
+            elBordKader.classList.remove('bord-schud');
+          }, 580);
+        }
+        startFeestRegen(40);
       } else if (eff.type === 'bom') {
         el.className = 'bom-flits';
       } else if (eff.type === 'pakje') {
@@ -5891,7 +6879,7 @@ const INSTELLINGEN = {
         knop.addEventListener('click', function () {
           zorgVoorAudioContext();
           modalGedicht.classList.add('verborgen');
-          startLevel(idx);
+          startLevel(idx, { toonChallenge: true });
         });
       }
 
@@ -5949,8 +6937,59 @@ const INSTELLINGEN = {
     }
   }
 
+  function wisPostnlTimers() {
+    postnlTimers.forEach(function (t) { clearTimeout(t); });
+    postnlTimers = [];
+  }
+
+  function startPostnlAnimatie() {
+    if (!elPostnlSceneWrap) return;
+    wisPostnlTimers();
+
+    if (elPostnlTrackTekst && INSTELLINGEN.postnlTekst) {
+      elPostnlTrackTekst.textContent = INSTELLINGEN.postnlTekst;
+    }
+
+    const dagBorden = elPostnlSceneWrap.querySelectorAll('.postnl-dag-bord');
+    dagBorden.forEach(function (b) { b.classList.remove('gepasseerd'); });
+    elPostnlSceneWrap.classList.remove('anim-actief', 'crash-schud');
+
+    if (wilMinderBeweging()) {
+      elPostnlSceneWrap.classList.add('anim-actief');
+      dagBorden.forEach(function (b) { b.classList.add('gepasseerd'); });
+      if (elPostnlTrackKaart) elPostnlTrackKaart.classList.remove('wachtend');
+      return;
+    }
+
+    if (elPostnlTrackKaart) elPostnlTrackKaart.classList.add('wachtend');
+    void elPostnlSceneWrap.offsetWidth;
+    elPostnlSceneWrap.classList.add('anim-actief');
+
+    const dagTijden = [420, 940, 1460, 1980, 2450];
+    dagTijden.forEach(function (ms, idx) {
+      postnlTimers.push(setTimeout(function () {
+        const bordEl = elPostnlSceneWrap.querySelector('.postnl-dag-bord[data-dag="' + (idx + 1) + '"]');
+        if (bordEl) bordEl.classList.add('gepasseerd');
+      }, ms));
+    });
+
+    postnlTimers.push(setTimeout(function () {
+      elPostnlSceneWrap.classList.add('crash-schud');
+      speelBusBotsing();
+    }, 2520));
+
+    postnlTimers.push(setTimeout(function () {
+      elPostnlSceneWrap.classList.remove('crash-schud');
+    }, 3050));
+
+    postnlTimers.push(setTimeout(function () {
+      if (elPostnlTrackKaart) elPostnlTrackKaart.classList.remove('wachtend');
+    }, 3000));
+  }
+
   function openEindscherm(directOnthuld) {
     wisHint();
+    wisPostnlTimers();
     laadJorindeEindFoto();
 
     if (elGrootPakjeLabel) elGrootPakjeLabel.textContent = 'Voor ' + VOOR_WIE;
@@ -5964,7 +7003,7 @@ const INSTELLINGEN = {
     }
     if (elEindePakjeSubtitel) {
       elEindePakjeSubtitel.textContent =
-        'Alle ' + INSTELLINGEN.levels.length + ' levels gehaald, ' + VOOR_WIE + ' — tik op het pakje om het uit te pakken!';
+        'Alle ' + INSTELLINGEN.levels.length + ' levels gehaald, ' + VOOR_WIE + '! Tik op het pakje om het uit te pakken!';
     }
 
     const boodschap = (INSTELLINGEN.slotboodschap || '').trim();
@@ -5999,8 +7038,16 @@ const INSTELLINGEN = {
     });
 
     if (directOnthuld) {
+      if (elEindePostnlStap) elEindePostnlStap.classList.add('verborgen');
       elEindePakjeStap.classList.add('verborgen');
       elEindeOnthuld.classList.remove('verborgen');
+    } else if (elEindePostnlStap) {
+      elEindePostnlStap.classList.remove('verborgen');
+      elEindePakjeStap.classList.add('verborgen');
+      elEindeOnthuld.classList.add('verborgen');
+      modalEinde.classList.remove('verborgen');
+      startPostnlAnimatie();
+      return;
     } else {
       elEindePakjeStap.classList.remove('verborgen');
       elEindeOnthuld.classList.add('verborgen');
@@ -6019,7 +7066,15 @@ const INSTELLINGEN = {
       elIntroTitel.textContent = intro.titel || ('Lieve ' + VOOR_WIE + ',');
     }
     if (knopIntroStart) {
-      knopIntroStart.textContent = intro.knop || 'Start het spel 🎁';
+      knopIntroStart.textContent = intro.knop || 'Start spel 🎁';
+    }
+    if (elIntroRecordPill) {
+      if (vrijHighScore > 0) {
+        elIntroRecordPill.textContent = '🏆 Record Vrij spelen: ' + vrijHighScore + ' punten';
+        elIntroRecordPill.classList.remove('verborgen');
+      } else {
+        elIntroRecordPill.classList.add('verborgen');
+      }
     }
     if (elIntroTekst) {
       elIntroTekst.innerHTML = '';
@@ -6054,8 +7109,100 @@ const INSTELLINGEN = {
       if (modalIntro) modalIntro.classList.add('verborgen');
       zorgVoorAudioContext();
       startMuziek();
-      speelStem('intro', 'bord');
+      if (!heeftSpelGestart || modus === 'vrij') {
+        heeftSpelGestart = true;
+        speelStem('intro', 'bord');
+        startLevel(voortgang.huidigLevel, { toonChallenge: true });
+      } else {
+        planHint();
+      }
+    });
+  }
+
+  if (knopIntroVrij) {
+    knopIntroVrij.addEventListener('click', function () {
+      if (modalIntro) modalIntro.classList.add('verborgen');
+      heeftSpelGestart = true;
+      zorgVoorAudioContext();
+      startMuziek();
+      startVrijSpelen();
+    });
+  }
+
+  if (knopLevelStartGo) {
+    knopLevelStartGo.addEventListener('click', function () {
+      zorgVoorAudio();
+      if (modalLevelStart) modalLevelStart.classList.add('verborgen');
+      bezig = false;
+      if (wachtendeVerrassingMelding) {
+        toonMelding(wachtendeVerrassingMelding, 2600);
+        wachtendeVerrassingMelding = null;
+      }
       planHint();
+    });
+  }
+
+  if (knopModus) {
+    knopModus.addEventListener('click', function () {
+      zorgVoorAudioContext();
+      if (modus === 'vrij') {
+        startLevel(voortgang.huidigLevel, { toonChallenge: true });
+      } else {
+        startVrijSpelen();
+      }
+    });
+  }
+
+  if (knopVrijOpnieuw) {
+    knopVrijOpnieuw.addEventListener('click', function () {
+      zorgVoorAudio();
+      if (modalVrijKlaar) modalVrijKlaar.classList.add('verborgen');
+      startVrijSpelen();
+    });
+  }
+
+  if (knopVrijNaarVerhaal) {
+    knopVrijNaarVerhaal.addEventListener('click', function () {
+      zorgVoorAudio();
+      if (modalVrijKlaar) modalVrijKlaar.classList.add('verborgen');
+      startLevel(voortgang.huidigLevel, { toonChallenge: true });
+    });
+  }
+
+  if (knopPostnlOpnieuw) {
+    knopPostnlOpnieuw.addEventListener('click', function () {
+      zorgVoorAudio();
+      startPostnlAnimatie();
+    });
+  }
+
+  if (knopPostnlVerder) {
+    knopPostnlVerder.addEventListener('click', function () {
+      zorgVoorAudio();
+      wisPostnlTimers();
+      if (elEindePostnlStap) elEindePostnlStap.classList.add('verborgen');
+      elEindePakjeStap.classList.remove('verborgen');
+      speelStem('einde', 'einde');
+    });
+  }
+
+  if (knopEindePostnl) {
+    knopEindePostnl.addEventListener('click', function () {
+      zorgVoorAudio();
+      elEindeOnthuld.classList.add('verborgen');
+      elEindePakjeStap.classList.add('verborgen');
+      if (elEindePostnlStap) elEindePostnlStap.classList.remove('verborgen');
+      startPostnlAnimatie();
+    });
+  }
+
+  if (knopEindeVrij) {
+    knopEindeVrij.addEventListener('click', function () {
+      zorgVoorAudio();
+      verbergAlleStemBalken();
+      wisPostnlTimers();
+      modalEinde.classList.add('verborgen');
+      startVrijSpelen();
     });
   }
 
@@ -6109,7 +7256,7 @@ const INSTELLINGEN = {
     if (isLaatsteLevel) {
       openEindscherm(false);
     } else {
-      startLevel(huidigLevelIndex + 1);
+      startLevel(huidigLevelIndex + 1, { toonChallenge: true });
     }
   });
 
@@ -6175,16 +7322,18 @@ const INSTELLINGEN = {
 
   knopEindeSluit.addEventListener('click', function () {
     verbergAlleStemBalken();
+    wisPostnlTimers();
     modalEinde.classList.add('verborgen');
-    startLevel(huidigLevelIndex);
+    startLevel(huidigLevelIndex, { toonChallenge: false });
   });
 
   knopEindeOpnieuw.addEventListener('click', function () {
     zorgVoorAudio();
     verbergAlleStemBalken();
+    wisPostnlTimers();
     modalEinde.classList.add('verborgen');
     wisVoortgang();
-    startLevel(0);
+    startLevel(0, { toonChallenge: true });
   });
 
   knopUitleg.addEventListener('click', function () {
@@ -6205,14 +7354,17 @@ const INSTELLINGEN = {
     if (!zeker) return;
     rondeId++;
     verbergAlleStemBalken();
+    wisPostnlTimers();
     if (modalIntro) modalIntro.classList.add('verborgen');
+    if (modalLevelStart) modalLevelStart.classList.add('verborgen');
+    if (modalVrijKlaar) modalVrijKlaar.classList.add('verborgen');
     modalGewonnen.classList.add('verborgen');
     modalVerloren.classList.add('verborgen');
     modalGedicht.classList.add('verborgen');
     modalEinde.classList.add('verborgen');
     modalUitleg.classList.add('verborgen');
     wisVoortgang();
-    startLevel(0);
+    startLevel(0, { toonChallenge: true });
   });
 
   // Sluit informatie-modals bij klik op de achtergrond
